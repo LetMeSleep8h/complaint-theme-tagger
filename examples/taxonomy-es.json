@@ -10,5 +10,69 @@
       "no recibí el servicio",
       "sin resultado"
     ]
+  },
+  {
+    "id": "es-comisiones-y-cargos",
+    "label": "Comisiones y cargos",
+    "keywords": [
+      "comisión",
+      "comision",
+      "comisiones",
+      "me cobraron",
+      "cargo adicional",
+      "facturación",
+      "facturacion",
+      "costo extra"
+    ]
+  },
+  {
+    "id": "es-comunicacion",
+    "label": "Problemas de comunicación",
+    "keywords": [
+      "sin respuesta",
+      "nadie responde",
+      "nadie contesta",
+      "no me llamaron",
+      "no me contestan",
+      "sigo esperando"
+    ]
+  },
+  {
+    "id": "es-pagos-y-cuenta",
+    "label": "Pagos y cuenta",
+    "keywords": [
+      "pago",
+      "depósito",
+      "deposito",
+      "saldo",
+      "cuenta dedicada",
+      "débito",
+      "debito"
+    ]
+  },
+  {
+    "id": "es-promesas-de-inscripcion",
+    "label": "Promesas al inscribirse",
+    "keywords": [
+      "me prometieron",
+      "me garantizaron",
+      "me dijeron",
+      "me inscribí",
+      "me inscribi",
+      "al inscribirme"
+    ]
+  },
+  {
+    "id": "es-cancelacion-y-reembolsos",
+    "label": "Cancelación y reembolsos",
+    "keywords": [
+      "cancelar",
+      "cancelación",
+      "cancelacion",
+      "reembolso",
+      "devolver el dinero",
+      "cerrar mi cuenta",
+      "darme de baja"
+    ]
   }
 ]

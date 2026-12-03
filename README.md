@@ -24,3 +24,7 @@ Run the tests with `npm test`.
 
 ## License
 MIT, Copyright 2026 Amir Hussain.
+
+### Spanish keyword pack
+
+Paste the contents of [the Spanish taxonomy](examples/taxonomy-es.json) into the taxonomy editor to use Spanish keywords for all six themes. This replaces the theme list for that run. The separate promise-versus-outcome rule still uses English phrases.

@@ -46,8 +46,35 @@ test("custom taxonomy from JSON is honoured", () => {
   const r = L.tagComplaint({ text: "a zebra charge appeared" }, tax);
   assert.deepEqual(r.themes, ["billing-x"]);
 });
+
+test("applyOverrides removes a theme before download", () => {
+  const tagged = L.tagComplaints([{ text: "I was charged a fee and billed twice" }]);
+  assert.ok(tagged[0].themes.indexOf("fees-and-charges") !== -1);
+  const out = L.applyOverrides(tagged, [{ index: 0, themeId: "fees-and-charges" }]);
+  assert.equal(out[0].themes.indexOf("fees-and-charges"), -1);
+  assert.equal(out[0].matched["fees-and-charges"], undefined);
+});
+
 test("the Spanish keyword pack tags synthetic Spanish complaints", () => {
   const tax = L.parseTaxonomyJSON(require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "examples", "taxonomy-es.json"), "utf8"));
   const r = L.tagComplaint({ text: "pagué y nunca prestaron el servicio, no hicieron nada" }, tax);
   assert.deepEqual(r.themes, ["es-servicios-no-prestados"]);
+});
+
+test("the Spanish pack covers each default theme with traceable evidence", () => {
+  const tax = L.parseTaxonomyJSON(JSON.stringify(require("../examples/taxonomy-es.json")));
+  const examples = {
+    "es-servicios-no-prestados": "Nunca recibí el servicio",
+    "es-comisiones-y-cargos": "Me cobraron una comisión",
+    "es-comunicacion": "Nadie responde a mis mensajes",
+    "es-pagos-y-cuenta": "Falta un depósito en mi cuenta",
+    "es-promesas-de-inscripcion": "Me garantizaron el resultado",
+    "es-cancelacion-y-reembolsos": "Solicité un reembolso"
+  };
+  assert.equal(tax.length, L.defaultTaxonomy().length);
+  for (const [id, text] of Object.entries(examples)) {
+    const result = L.tagComplaint({ text }, tax);
+    assert.deepEqual(result.themes, [id]);
+    assert.ok(result.matched[id].length);
+  }
 });
